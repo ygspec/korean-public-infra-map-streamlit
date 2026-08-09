@@ -502,7 +502,7 @@ other_count = type_count.iloc[TOP_N:]["시설 개수"].sum()
 if other_count > 0:
 
     other = pd.DataFrame({
-        "시설 유형": ["나머지"],
+        "시설 유형": ["기타 시설"],
         "시설 개수": [other_count]
     })
 
