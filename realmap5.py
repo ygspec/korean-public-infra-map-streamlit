@@ -323,7 +323,7 @@ def classify_facility(text):
             continue
 
         if part in ["기타", "민원등기타", "휴가"]:
-            category = "기타"
+            continue    
 
         elif part in ["회의실", "대회의실", "소회의실"]:
             category = "회의실"
@@ -455,9 +455,9 @@ def classify_facility(text):
             category = "볼링장"
 
         else:
-            category = part
+            category = None
 
-        if category not in result:
+        if category is not None and category not in result:
             result.append(category)
 
     return result
@@ -472,6 +472,7 @@ facility_types = facility_types[
     (facility_types != "X") &
     (facility_types != "") &
     (facility_types != "nan") &
+    (facility_types != "기타") &
     (facility_types.notna())
 ]
 
